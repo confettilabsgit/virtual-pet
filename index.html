@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Virtual Pet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Virtual Pet 🐾</h1>
+        <p class="subtitle">Click to pet me!</p>
+        
+        <div class="pet-container">
+            <div class="pet" id="pet">
+                <div class="pet-body">
+                    <div class="ear left"></div>
+                    <div class="ear right"></div>
+                    <div class="face">
+                        <div class="eyes">
+                            <div class="eye left">
+                                <div class="pupil"></div>
+                            </div>
+                            <div class="eye right">
+                                <div class="pupil"></div>
+                            </div>
+                        </div>
+                        <div class="mouth"></div>
+                        <div class="blush left"></div>
+                        <div class="blush right"></div>
+                    </div>
+                    <div class="paws">
+                        <div class="paw left"></div>
+                        <div class="paw right"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="speech-bubble" id="speechBubble">
+                <span id="speechText">Pet me! 🥺</span>
+            </div>
+            
+            <div class="hearts" id="hearts"></div>
+        </div>
+        
+        <div class="status" id="status">
+            Mood: <span id="mood">Needy</span>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

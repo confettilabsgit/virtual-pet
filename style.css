@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #ff6b9d;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #ff8fab;
+    margin-bottom: 3rem;
+}
+
+.pet-container {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    margin: 0 auto;
+}
+
+.pet {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.pet:hover {
+    transform: scale(1.05);
+}
+
+.pet.squeaking {
+    animation: squeak 0.5s ease-in-out infinite;
+}
+
+@keyframes squeak {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.pet.happy {
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-30px); }
+    50% { transform: translateY(-15px); }
+    75% { transform: translateY(-5px); }
+}
+
+.pet.relaxed {
+    opacity: 0.9;
+}
+
+/* Pet body */
+.pet-body {
+    width: 200px;
+    height: 200px;
+    background: #ffd93d;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Ears */
+.ear {
+    width: 50px;
+    height: 80px;
+    background: #ffd93d;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    top: -30px;
+}
+
+.ear.left {
+    left: 30px;
+    transform: rotate(-20deg);
+}
+
+.ear.right {
+    right: 30px;
+    transform: rotate(20deg);
+}
+
+/* Face */
+.face {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.eyes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.eye {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.pupil {
+    width: 15px;
+    height: 15px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pet.squeaking .pupil {
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 45%, 55%, 100% { transform: translate(-50%, -50%) scaleY(1); }
+    50% { transform: translate(-50%, -50%) scaleY(0.1); }
+}
+
+.mouth {
+    width: 50px;
+    height: 30px;
+    border: 3px solid #333;
+    border-top: none;
+    border-radius: 0 0 50px 50px;
+    margin: 0 auto;
+}
+
+.pet.happy .mouth {
+    animation: smile 0.3s ease-in-out;
+    border-radius: 0 0 80px 80px;
+    width: 60px;
+}
+
+@keyframes smile {
+    50% { width: 70px; }
+}
+
+.blush {
+    width: 30px;
+    height: 20px;
+    background: #ffb6c1;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    opacity: 0.6;
+}
+
+.blush.left {
+    left: 20px;
+}
+
+.blush.right {
+    right: 20px;
+}
+
+/* Paws */
+.paws {
+    position: absolute;
+    bottom: -30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.paw {
+    width: 40px;
+    height: 50px;
+    background: #ffd93d;
+    border-radius: 50% 50% 60% 60%;
+}
+
+/* Speech bubble */
+.speech-bubble {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.speech-bubble.show {
+    transform: translateX(-50%) scale(1);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+}
+
+#speechText {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* Hearts */
+.hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 2s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Status */
+.status {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    color: #ff6b9d;
+    font-weight: bold;
+}
+
+#mood {
+    color: #ff8fab;
+}
