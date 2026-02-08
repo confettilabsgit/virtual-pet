@@ -9,7 +9,27 @@
 <body>
     <div class="container">
         <h1>Your Virtual Pet 🐾</h1>
-        <p class="subtitle">Click to pet me!</p>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">💖 Happiness:</span>
+                <div class="stat-bar">
+                    <div class="stat-fill happiness" id="happinessBar"></div>
+                </div>
+            </div>
+            <div class="stat">
+                <span class="stat-label">🍕 Hunger:</span>
+                <div class="stat-bar">
+                    <div class="stat-fill hunger" id="hungerBar"></div>
+                </div>
+            </div>
+            <div class="stat">
+                <span class="stat-label">⚡ Energy:</span>
+                <div class="stat-bar">
+                    <div class="stat-fill energy" id="energyBar"></div>
+                </div>
+            </div>
+        </div>
         
         <div class="pet-container">
             <div class="pet" id="pet">
@@ -33,6 +53,11 @@
                         <div class="paw left"></div>
                         <div class="paw right"></div>
                     </div>
+                    <div class="zzz" id="zzz">
+                        <span>Z</span>
+                        <span>Z</span>
+                        <span>Z</span>
+                    </div>
                 </div>
             </div>
             
@@ -43,8 +68,23 @@
             <div class="hearts" id="hearts"></div>
         </div>
         
+        <div class="controls">
+            <button class="control-btn pet-btn" id="petBtn">
+                <span class="btn-icon">🤚</span>
+                <span>Pet</span>
+            </button>
+            <button class="control-btn feed-btn" id="feedBtn">
+                <span class="btn-icon">🍕</span>
+                <span>Feed</span>
+            </button>
+            <button class="control-btn sleep-btn" id="sleepBtn">
+                <span class="btn-icon">💤</span>
+                <span>Sleep</span>
+            </button>
+        </div>
+        
         <div class="status" id="status">
-            Mood: <span id="mood">Needy</span>
+            Mood: <span id="mood">Happy</span>
         </div>
     </div>
     
